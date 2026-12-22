@@ -1,0 +1,25 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(circle at 50% 0%,#124637 0%,#071f18 58%,#041410 100%);color:#f6f1e4;line-height:1.6;min-height:100vh}
+header{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:14px 20px;background:rgba(4,20,16,.88);backdrop-filter:blur(8px);border-bottom:1px solid rgba(217,180,106,.35);position:sticky;top:0;z-index:10}
+.brand{display:inline-flex;align-items:center;gap:10px;color:#e2bd5e;font-weight:800;letter-spacing:.07em;text-decoration:none;font-size:20px}
+.brand img{width:34px;height:34px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.45)}
+nav{display:flex;flex-wrap:wrap;gap:12px;font-size:15px}
+nav a{color:#f6f1e4;text-decoration:none;opacity:.88}
+nav a:hover{color:#ffd98a;opacity:1}
+main{max-width:820px;margin:0 auto;padding:24px 18px 40px}
+h1{color:#e2bd5e}
+h2{color:#e2bd5e;margin-top:28px;font-size:20px}
+a{color:#ffd98a}
+.hero{text-align:center;padding:24px 0 12px}
+.banner{width:100%;max-width:780px;height:auto;border-radius:20px;border:1px solid rgba(217,180,106,.45);box-shadow:0 16px 40px rgba(0,0,0,.5);margin-bottom:22px}
+.hero h1{font-size:44px;letter-spacing:.08em;margin:0}
+.tag{margin-top:4px;color:#f6f1e4bb;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+.lead{max-width:640px;margin:16px auto;font-size:17px;color:#f6f1e4ee}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px 0}
+.pill{background:rgba(14,58,44,.85);border:1px solid rgba(217,180,106,.4);color:#ffd98a;padding:7px 14px;border-radius:999px;font-size:14px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:24px;text-align:left}
+.card{background:rgba(11,42,33,.78);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px 18px}
+.card h3{margin:0 0 6px;font-size:16px;color:#e2bd5e}
+.card p{margin:0;font-size:14px;color:#f6f1e4cc}
+.small{color:#f6f1e4aa;font-size:14px}
+footer{text-align:center;color:#f6f1e477;font-size:13px;padding:24px 16px;border-top:1px solid rgba(217,180,106,.18)}
