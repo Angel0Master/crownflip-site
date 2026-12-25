@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1798214392|7107179';
+const CACHE_VERSION = '1798220706|11610107';
 /** @type {string} */
 const CACHE_PREFIX = 'Crownflip-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
