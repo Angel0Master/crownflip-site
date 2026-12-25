@@ -32,8 +32,16 @@
 // El juego (carpeta play/, la crea tools/build/export_web.sh) solo se descarga al pulsar: así el sonido
 // está permitido y nadie gasta datos por abrir la página.
 const stage = document.getElementById("stage"), full = document.getElementById("full");
-document.getElementById("play").onclick = event => {
+// Quien ya jugó tiene el juego guardado: al abrir la página se busca la versión nueva, para no arrancar la vieja.
+const fresh = (async () => {
+  const saved = await navigator.serviceWorker?.getRegistration("play/");
+  await saved?.update();
+  const next = saved?.installing || saved?.waiting;
+  if (next) await new Promise(done => next.onstatechange = () => next.state === "activated" && done());
+})().catch(() => {});
+document.getElementById("play").onclick = async event => {
   event.target.remove();
+  await Promise.race([fresh, new Promise(done => setTimeout(done, 5000))]);
   const game = document.createElement("iframe");
   game.src = "play/index.html";
   game.title = "Crownflip";
