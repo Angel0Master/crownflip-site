@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Play Crownflip in your browser</title>
+<meta name="description" content="Play Crownflip free in your browser: the Tycoon card game against 10 rivals, plus the solo mode CROWN HEIST. No install, no account.">
+<meta property="og:title" content="Play Crownflip in your browser">
+<meta property="og:description" content="Play Crownflip free in your browser: the Tycoon card game against 10 rivals, plus the solo mode CROWN HEIST. No install, no account.">
+<meta property="og:image" content="banner.png">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><img src="icon.png" alt="">CROWNFLIP</a>
+  <nav><a href="index.html">Home</a><a href="support.html">Support</a><a href="play-es.html">Español</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <h1>PLAY NOW</h1>
+    <p class="lead">Free, right here. No install and no account. Take on the rivals, rob the crown in CROWN HEIST, or pass the phone around with friends.</p>
+    <div class="stage" id="stage">
+      <button class="play" id="play" type="button">▶ PLAY</button>
+    </div>
+    <button class="full" id="full" type="button" hidden>⛶ Full screen</button>
+    <p class="small">The first load takes a moment. Your progress is saved in this browser.</p>
+  </section>
+</main>
+<footer>© 2026 Crownflip</footer>
+<script>
+// El juego (carpeta play/, la crea tools/build/export_web.sh) solo se descarga al pulsar: así el sonido
+// está permitido y nadie gasta datos por abrir la página.
+const stage = document.getElementById("stage"), full = document.getElementById("full");
+document.getElementById("play").onclick = event => {
+  event.target.remove();
+  const game = document.createElement("iframe");
+  game.src = "play/index.html";
+  game.title = "Crownflip";
+  game.allow = "autoplay; fullscreen; clipboard-write";
+  game.onload = () => game.contentWindow.focus();
+  stage.prepend(game);
+  stage.classList.add("on");
+  stage.scrollIntoView({block: "start"});
+  full.hidden = !stage.requestFullscreen;
+};
+full.onclick = () => stage.requestFullscreen();
+</script>
+</body>
+</html>

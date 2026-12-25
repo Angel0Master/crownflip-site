@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Juega a Crownflip en el navegador</title>
+<meta name="description" content="Juega gratis a Crownflip en el navegador: el juego de cartas Tycoon contra 10 rivales y el modo en solitario CROWN HEIST. Sin instalar y sin cuenta.">
+<meta property="og:title" content="Juega a Crownflip en el navegador">
+<meta property="og:description" content="Juega gratis a Crownflip en el navegador: el juego de cartas Tycoon contra 10 rivales y el modo en solitario CROWN HEIST. Sin instalar y sin cuenta.">
+<meta property="og:image" content="banner.png">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index-es.html"><img src="icon.png" alt="">CROWNFLIP</a>
+  <nav><a href="index-es.html">Inicio</a><a href="support-es.html">Soporte</a><a href="play.html">English</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <h1>JUEGA YA</h1>
+    <p class="lead">Gratis y aquí mismo. Sin instalar y sin cuenta. Reta a los rivales, roba la corona en CROWN HEIST o pasa el móvil entre amigos.</p>
+    <div class="stage" id="stage">
+      <button class="play" id="play" type="button">▶ JUGAR</button>
+    </div>
+    <button class="full" id="full" type="button" hidden>⛶ Pantalla completa</button>
+    <p class="small">La primera carga tarda un poco. Tu progreso se guarda en este navegador.</p>
+  </section>
+</main>
+<footer>© 2026 Crownflip</footer>
+<script>
+// El juego (carpeta play/, la crea tools/build/export_web.sh) solo se descarga al pulsar: así el sonido
+// está permitido y nadie gasta datos por abrir la página.
+const stage = document.getElementById("stage"), full = document.getElementById("full");
+document.getElementById("play").onclick = event => {
+  event.target.remove();
+  const game = document.createElement("iframe");
+  game.src = "play/index.html";
+  game.title = "Crownflip";
+  game.allow = "autoplay; fullscreen; clipboard-write";
+  game.onload = () => game.contentWindow.focus();
+  stage.prepend(game);
+  stage.classList.add("on");
+  stage.scrollIntoView({block: "start"});
+  full.hidden = !stage.requestFullscreen;
+};
+full.onclick = () => stage.requestFullscreen();
+</script>
+</body>
+</html>
