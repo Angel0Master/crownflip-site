@@ -93,7 +93,7 @@ body {
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 <link rel="manifest" href="index.manifest.json">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Crownflip"><meta name="theme-color" content="#06231b"><script>(function(){var d=Object.getOwnPropertyDescriptor(window,'devicePixelRatio');if(d&&d.get)Object.defineProperty(window,'devicePixelRatio',{configurable:true,get:function(){return Math.min(2,d.get.call(window));}});})();</script><script>if(navigator.audioSession)navigator.audioSession.type='playback';</script><script>(function(){var C=window.AudioContext||window.webkitAudioContext;if(!C)return;var l=[];function W(o){var c=o!==undefined?new C(o):new C();l.push(c);return c;}W.prototype=C.prototype;window.AudioContext=W;if(window.webkitAudioContext)window.webkitAudioContext=W;function u(){for(var i=0;i<l.length;i++){var c=l[i];if(c&&c.state!=='running'){try{c.resume();}catch(e){}}}}window.__cfUnlockAudio=u;['pointerdown','mousedown','touchstart','keydown','click'].forEach(function(e){window.addEventListener(e,u,{capture:true,passive:true});});})();</script>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Crownflip"><meta name="theme-color" content="#06231b"><script>(function(){var S={get:function(k){try{return +sessionStorage.getItem(k)||0}catch(e){return 0}},set:function(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};var lost=S.get('cfLost');if(S.get('cfRun')&&!lost){lost=1;S.set('cfLost',1);}S.set('cfRun',1);addEventListener('pagehide',function(){S.set('cfRun',0);});setTimeout(function(){if(S.get('cfLost')>1)S.set('cfLost',1);},120000);var d=Object.getOwnPropertyDescriptor(window,'devicePixelRatio');if(d&&d.get)Object.defineProperty(window,'devicePixelRatio',{configurable:true,get:function(){var r=Math.min(2,d.get.call(window)),a=innerWidth*innerHeight;return r<=1||!a?r:Math.max(1,Math.min(r,Math.sqrt((lost?1e6:2e6)/a)));}});var gone=false;window.__cfRecover=function(){if(gone)return;gone=true;S.set('cfLost',lost+1);if(lost<2){setTimeout(function(){location.reload();},1200);return;}var t={en:'Low on memory. Close other tabs and tap here.',es:'Falta memoria. Cierra otras pestañas y toca aquí.',fr:'Mémoire insuffisante. Fermez d’autres onglets et touchez ici.',pt:'Pouca memória. Feche outras abas e toque aqui.',ru:'Мало памяти. Закройте другие вкладки и нажмите здесь.',zh:'内存不足。请关闭其他标签页，然后点按这里。',hi:'मेमोरी कम है। दूसरे टैब बंद करें और यहाँ टैप करें।',ar:'الذاكرة غير كافية. أغلق علامات التبويب الأخرى واضغط هنا.',ja:'メモリが不足しています。他のタブを閉じてここをタップしてください。'},b=document.createElement('button');b.textContent='↻ '+(t[navigator.language.slice(0,2)]||t.en);b.style.cssText='position:fixed;inset:0;z-index:9;width:100%;border:0;padding:24px;background:#06231b;color:#e6c372;font:600 20px system-ui';b.onclick=function(){S.set('cfLost',1);top.location.reload();};document.body.appendChild(b);};addEventListener('webglcontextlost',function(e){e.stopImmediatePropagation();e.preventDefault();window.__cfRecover();},true);})();</script><script>if(navigator.audioSession)navigator.audioSession.type='playback';</script><script>(function(){var C=window.AudioContext||window.webkitAudioContext;if(!C)return;var l=[];function W(o){var c=o!==undefined?new C(o):new C();l.push(c);return c;}W.prototype=C.prototype;window.AudioContext=W;if(window.webkitAudioContext)window.webkitAudioContext=W;function u(){for(var i=0;i<l.length;i++){var c=l[i];if(c&&c.state!=='running'){try{c.resume();}catch(e){}}}}window.__cfUnlockAudio=u;['pointerdown','mousedown','touchstart','keydown','click'].forEach(function(e){window.addEventListener(e,u,{capture:true,passive:true});});})();</script>
 	</head>
 	<body>
 		<canvas id="canvas">
@@ -112,7 +112,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":22186116,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":22195892,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -152,6 +152,10 @@ const engine = new Engine(GODOT_CONFIG);
 
 	function displayFailureNotice(err) {
 		console.error(err);
+		if (window.__cfRecover) {
+			window.__cfRecover();
+			return;
+		}
 		if (err instanceof Error) {
 			setStatusNotice(err.message);
 		} else if (typeof err === 'string') {
